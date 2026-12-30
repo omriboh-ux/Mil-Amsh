@@ -1,0 +1,14 @@
+node_modules
+functions/node_modules
+.firebase
+*.log
+test-results
+tests/.out
+functions/.secret.local
+.env*
+.preview/
+firebase.local.json
+firestore.local.rules
+MY-LINKS.txt
+.firebase/
+.firebaserc

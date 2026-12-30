@@ -1,0 +1,21 @@
+{
+  "name": "miluim-scheduler",
+  "version": "2.6.7",
+  "private": true,
+  "description": "שיבוץ מילואים: דף לעובדים ודף ניהול, על Firebase בחינם (Spark)",
+  "type": "module",
+  "scripts": {
+    "deploy": "node scripts/deploy.mjs",
+    "emulators": "firebase emulators:start --project demo-miluim",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-miluim \"node --test tests/rules.test.mjs\"",
+    "test:unit": "node --test tests/sort.test.mjs tests/dates.test.mjs tests/roster.test.mjs tests/board.test.mjs",
+    "test": "npm run test:unit && npm run test:rules"
+  },
+  "dependencies": {
+    "firebase-tools": "^15.0.0"
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.0",
+    "firebase": "^12.19.0"
+  }
+}

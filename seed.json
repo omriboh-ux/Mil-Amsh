@@ -1,0 +1,490 @@
+{
+ "note": "נתוני פתיחה (14.12.2026): 25 האנשים מהטבלה, בר שטרנפלד ותומר לוי מהשיבוץ הקודם, ועוד 6 מהתרשים (3 מהם בהמתנה). מייבאים מדף הניהול: כוח אדם > ייבוא קובץ. בלי מספרים אישיים ובלי טלפונים. ימים שהוזנו כאן מסומנים כ'הוזן ידנית'.",
+ "workers": [
+  {
+   "name": "אברהם אדנה",
+   "role": "מפקדה",
+   "title": "מפקד מעבדה",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "מילואים",
+   "order": 1,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "עמרי בוהדנה",
+   "role": "מפקדה",
+   "title": "מפקד מעבדה ב׳",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "מילואים",
+   "order": 2,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "נדב שוורץ",
+   "role": "מפקדה",
+   "title": "ע׳ מפקד מעבדה",
+   "secondaryRoles": [
+    "רש״צ פיתוח"
+   ],
+   "level": "L3",
+   "serviceType": "סדיר",
+   "order": 3,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "אלמוג ירקוני",
+   "role": "טלסים",
+   "title": "מפקד טל״סים",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "סדיר",
+   "order": 4,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "יובל קרשאי",
+   "role": "מתעדפים",
+   "title": "מפקד מתעדפים",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "מילואים",
+   "order": 5,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "טליה מלול",
+   "role": "טכמניות",
+   "title": "מפקדת טכמניות",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "סדיר",
+   "order": 6,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר. תכין הסמכות עם גל, התאריכים עוד לא נקבעו.",
+   "days": {}
+  },
+  {
+   "name": "שלומי רוזן",
+   "role": "העתקות/מדיות/טקטי",
+   "title": "טקטי",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "סדיר",
+   "order": 7,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "דניאל שלום",
+   "role": "טלסים",
+   "title": "טלס",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 8,
+   "note": "לפי הטבלה: זמין/ה בדצמבר, ינואר ופברואר.",
+   "days": {}
+  },
+  {
+   "name": "גל קפלן",
+   "role": "טכמניות",
+   "title": "טכמנית",
+   "secondaryRoles": [],
+   "level": "L3",
+   "serviceType": "מילואים",
+   "order": 9,
+   "note": "22.12 רק בתיאום מראש. מכינה הסמכות עם טליה.",
+   "days": {
+    "2026-12-15": {
+     "s": "come",
+     "x": "מ־11:00"
+    },
+    "2026-12-22": {
+     "s": "notice"
+    },
+    "2026-12-28": {
+     "s": "come"
+    },
+    "2026-12-29": {
+     "s": "come"
+    }
+   }
+  },
+  {
+   "name": "מישל מן ויינרך",
+   "role": "טכמניות",
+   "title": "טכמנית",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 10,
+   "note": "יומיים או שלושה בשבוע 20.12, אם יש גמישות בשעות.",
+   "days": {
+    "2026-12-20": {
+     "s": "maybe"
+    },
+    "2026-12-21": {
+     "s": "maybe"
+    },
+    "2026-12-22": {
+     "s": "maybe"
+    },
+    "2026-12-23": {
+     "s": "maybe"
+    },
+    "2026-12-24": {
+     "s": "maybe"
+    }
+   }
+  },
+  {
+   "name": "נופר דהן",
+   "role": "טכמניות",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 11,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "נועה חביב",
+   "role": "טכמניות",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 12,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "שיר דבאח",
+   "role": "טכמניות",
+   "title": "טכמנית",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 13,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "ירון ברטשפיז",
+   "role": "מתעדפים",
+   "title": "מתעדף",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L3",
+   "serviceType": "מילואים",
+   "order": 14,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "עידו לבנה",
+   "role": "מתעדפים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 15,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "זיו אריאלי",
+   "role": "מתעדפים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 16,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "דינה קוה",
+   "role": "מתעדפים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 17,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "רון מרקין",
+   "role": "מתעדפים",
+   "title": "מתעדף",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 18,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "יעל ישראלי",
+   "role": "מתעדפים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 19,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "עמית כהן",
+   "role": "מתעדפים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 20,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "דני מויאל",
+   "role": "טלסים",
+   "title": "טלס",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 21,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "אסף גברלי",
+   "role": "טלסים",
+   "title": "טלס",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 22,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "כרמל צור",
+   "role": "טלסים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 23,
+   "note": "פנויה בוודאות מ־3.1. אולי גם בשבוע 20.12 או 27.12.",
+   "days": {
+    "2026-12-20": {
+     "s": "maybe"
+    },
+    "2026-12-21": {
+     "s": "maybe"
+    },
+    "2026-12-22": {
+     "s": "maybe"
+    },
+    "2026-12-23": {
+     "s": "maybe"
+    },
+    "2026-12-24": {
+     "s": "maybe"
+    },
+    "2026-12-27": {
+     "s": "maybe"
+    },
+    "2026-12-28": {
+     "s": "maybe"
+    },
+    "2026-12-29": {
+     "s": "maybe"
+    },
+    "2026-12-30": {
+     "s": "maybe"
+    },
+    "2026-12-31": {
+     "s": "maybe"
+    },
+    "2027-01-03": {
+     "s": "come"
+    },
+    "2027-01-04": {
+     "s": "come"
+    },
+    "2027-01-05": {
+     "s": "come"
+    },
+    "2027-01-06": {
+     "s": "come"
+    }
+   }
+  },
+  {
+   "name": "אביב ענבי",
+   "role": "טלסים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 24,
+   "note": "",
+   "days": {}
+  },
+  {
+   "name": "שגיב בולקין",
+   "role": "טלסים",
+   "title": "העתקות",
+   "secondaryRoles": [],
+   "level": "L2",
+   "serviceType": "מילואים",
+   "order": 25,
+   "note": "עוד 5 ימים בעוד שבועיים, התאריכים עוד לא נקבעו.",
+   "days": {
+    "2026-12-15": {
+     "s": "shift"
+    },
+    "2026-12-16": {
+     "s": "shift"
+    },
+    "2026-12-17": {
+     "s": "shift"
+    }
+   }
+  },
+  {
+   "name": "בר שטרנפלד",
+   "role": "טלסים",
+   "title": "טלס",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "",
+   "serviceType": "מילואים",
+   "order": 26,
+   "note": "יממ (לא צו 8), ראשון 13.12 עד חמישי 17.12.",
+   "days": {
+    "2026-12-14": {
+     "s": "yamam"
+    },
+    "2026-12-15": {
+     "s": "yamam"
+    },
+    "2026-12-16": {
+     "s": "yamam"
+    },
+    "2026-12-17": {
+     "s": "yamam"
+    }
+   }
+  },
+  {
+   "name": "תומר לוי",
+   "role": "טלסים",
+   "title": "טלס",
+   "secondaryRoles": [
+    "העתקות",
+    "טקטי"
+   ],
+   "level": "",
+   "serviceType": "מילואים",
+   "order": 27,
+   "note": "בודק זמינות.",
+   "days": {}
+  },
+  {
+   "secondaryRoles": [
+    "העתקות",
+    "טקטי"
+   ],
+   "level": "",
+   "serviceType": "מילואים",
+   "days": {},
+   "note": "",
+   "name": "אמיר דגן",
+   "role": "טלסים",
+   "title": "טלס",
+   "order": 28
+  },
+  {
+   "secondaryRoles": [],
+   "level": "",
+   "serviceType": "מילואים",
+   "days": {},
+   "note": "",
+   "name": "דן אסולין",
+   "role": "העתקות/מדיות/טקטי",
+   "title": "העתקות",
+   "order": 29
+  },
+  {
+   "secondaryRoles": [],
+   "level": "",
+   "serviceType": "מילואים",
+   "days": {},
+   "note": "בהמתנה.",
+   "name": "פריאל קליין כהן",
+   "role": "",
+   "title": "",
+   "onHold": true,
+   "order": 30
+  },
+  {
+   "secondaryRoles": [],
+   "level": "",
+   "serviceType": "מילואים",
+   "days": {},
+   "note": "בהמתנה.",
+   "name": "יונתן לאני",
+   "role": "",
+   "title": "",
+   "onHold": true,
+   "order": 31
+  },
+  {
+   "secondaryRoles": [],
+   "level": "",
+   "serviceType": "מילואים",
+   "days": {},
+   "note": "בהמתנה.",
+   "name": "ארז פולק",
+   "role": "",
+   "title": "",
+   "onHold": true,
+   "order": 32
+  },
+  {
+   "name": "גיל שמריהו",
+   "role": "טכמניות",
+   "title": "העתקות או טכמנית",
+   "secondaryRoles": [
+    "העתקות"
+   ],
+   "level": "L1",
+   "serviceType": "מילואים",
+   "order": 33,
+   "days": {},
+   "note": "",
+   "qualLevel": "העתקות, או טכמנית בדרג נמוך (עוד לא נקבע)"
+  }
+ ]
+}

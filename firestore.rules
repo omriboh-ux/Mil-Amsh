@@ -1,0 +1,226 @@
+rules_version = '2';
+
+// כללי אבטחה למסד הנתונים (גרסה חינמית, בלי שרת)
+//
+// מי נכנס לדף הניהול:
+// - הבעלים: כתובת הג'ימייל שנקבעת בהעלאה (npm run deploy). תמיד מנהל/ת.
+// - כל אדם אחר: רק אם הבעלים הוסיפו את כתובת המייל שלו בלשונית "הרשאות" (צפייה / עריכה / מנהל).
+//   אין הרשמה פתוחה: מי שהמייל שלו לא ברשימה לא רואה כלום.
+//
+// קישורים בלי חשבון (המזהה בקישור הוא הסוד, 24 תווים אקראיים):
+// - links/{t}: הדף האישי של העובד. העובד שומר רק את הסימון שלו, ורק אחרי הוכחה שהוא יודע את המספר האישי.
+// - linkPriv/{t}: מספר אישי וטלפון של אותו קישור. העובד יכול לכתוב, אף פעם לא לקרוא. רק מנהל קורא.
+// - hrLinks/{key}: הדף של כוח אדם. אפשר רק ללחוץ "קיבלתי".
+// - arrivals/{t}: אישור הגעה של עובד. אפשר רק ללחוץ "מאשר/ת הגעה".
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.email_verified == true
+        && request.auth.token.email is string;
+    }
+    function myEmail() { return request.auth.token.email.lower(); }
+    function isOwner() {
+      return signedIn()
+        // OWNER_EMAILS_START (מתעדכן אוטומטית בהעלאה, npm run deploy)
+        && myEmail() in ['change_me@example.com'];
+        // OWNER_EMAILS_END
+    }
+    // הרשאה שהבעלים נתנו לפי מייל: access/{email}.role = viewer | editor | admin
+    function roleOf() {
+      let p = /databases/$(database)/documents/access/$(myEmail());
+      return signedIn() && exists(p) ? get(p).data.role : 'none';
+    }
+    function isAdmin() { return isOwner() || roleOf() == 'admin'; }
+    function canEdit() { return isOwner() || roleOf() in ['admin', 'editor']; }
+    function canView() { return isOwner() || roleOf() in ['admin', 'editor', 'viewer']; }
+
+    // בדיקה קטנה לדף הניהול: מי שמצליח לקרוא את המסמך הזה הוא הבעלים
+    match /ownerCheck/{id} {
+      allow get: if isOwner();
+    }
+
+    // ===== הרשאות לפי מייל: רק הבעלים מוסיפים ומסירים =====
+    match /access/{email} {
+      allow get: if (signedIn() && myEmail() == email) || isOwner();
+      allow list: if isOwner();
+      allow create, update: if isOwner()
+        && email == email.lower()
+        && email.matches('^[^@/\\s]+@[^@/\\s]+[.][^@/\\s]+$')
+        && request.resource.data.keys().hasOnly(['role', 'name', 'addedAt', 'addedBy', 'invitedAt'])
+        && request.resource.data.role in ['viewer', 'editor', 'admin'];
+      allow delete: if isOwner();
+    }
+
+    function validWorker(d) {
+      return d.keys().hasOnly(['name', 'first', 'last', 'nameBefore', 'role', 'note', 'days', 'createdAt', 'updatedAt',
+                               'submittedAt', 'firstSubmittedAt', 'submitCount', 'source', 'order', 'handover',
+                               'qualified', 'qualLevel', 'title', 'secondaryRoles', 'level', 'serviceType',
+                               'adminEditedAt', 'adminLocked', 'onHold', 'editOpen', 'mergedFrom', 'notesLog', 'flow', 'fixed'])
+        && d.name is string && d.name.size() > 1 && d.name.size() <= 60
+        && d.role is string && d.role.size() <= 40
+        && (!('note' in d) || (d.note is string && d.note.size() <= 500))
+        && d.days is map && d.days.size() <= 120
+        && (!('onHold' in d) || d.onHold is bool)
+        && (!('fixed' in d) || d.fixed is bool);
+    }
+    // שדות שמגיעים מהעובד או מהפלואו (אישור, כוח אדם, זימון, הגעה): רק מנהל כותב אותם
+    function flowKeys() {
+      return ['flow', 'submittedAt', 'firstSubmittedAt', 'submitCount', 'first', 'last', 'nameBefore'];
+    }
+
+    // ===== עובדים: מי שקיבל הרשאה. העובד עצמו לא ניגש לכאן =====
+    match /workers/{workerId} {
+      allow read: if canView();
+      allow create: if canEdit() && validWorker(request.resource.data)
+        && (isAdmin() || !request.resource.data.keys().hasAny(flowKeys()));
+      allow update: if canEdit() && validWorker(request.resource.data)
+        && (isAdmin() || !request.resource.data.diff(resource.data).affectedKeys().hasAny(flowKeys()));
+      allow delete: if isAdmin();
+    }
+
+    // מספר אישי, טלפון והקישור האישי: רק מנהל
+    match /private/{workerId} {
+      allow read, write: if isAdmin();
+    }
+
+    // ===== הדף האישי של העובד (קישור /?t=...) =====
+    match /links/{t} {
+      // מי שיש לו את הקישור רואה את השם ואת הימים (בלי מספר אישי ובלי טלפון)
+      allow get: if t.size() >= 20;
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || workerSubmit(t);
+    }
+    function validSub(s) {
+      return s is map
+        && s.keys().hasOnly(['first', 'last', 'days', 'note', 'at', 'count'])
+        && s.first is string && s.first.size() >= 1 && s.first.size() <= 30
+        && s.last is string && s.last.size() >= 1 && s.last.size() <= 30
+        && s.days is list && s.days.size() <= 62
+        && s.note is string && s.note.size() <= 500
+        && s.at == request.time
+        && s.count is int;
+    }
+    // העובד שולח את הסימון שלו: רק השדה sub, רק כשלא נעול, ורק יחד עם כתיבה מאומתת ל־linkPriv באותה פעולה
+    function workerSubmit(t) {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sub'])
+        && resource.data.get('locked', false) != true
+        && (!('sub' in resource.data) || resource.data.get('syncedSubAt', null) == resource.data.sub.at)
+        && validSub(request.resource.data.sub)
+        && request.resource.data.sub.count == resource.data.get('sub', {'count': 0}).count + 1
+        && getAfter(/databases/$(database)/documents/linkPriv/$(t)).data.at == request.time;
+    }
+
+    // מספר אישי וטלפון של הקישור. העובד כותב ואף פעם לא קורא.
+    // אם כבר רשום מספר אישי, הכתיבה מצליחה רק עם אותו מספר. כך מי שאין לו את המספר האישי לא נכנס.
+    match /linkPriv/{t} {
+      allow read: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['pn', 'phone', 'at'])
+        && request.resource.data.pn is string && request.resource.data.pn.matches('^[0-9]{5,12}$')
+        && (resource.data.pn == '' || request.resource.data.pn == resource.data.pn)
+        && request.resource.data.phone is string && request.resource.data.phone.matches('^[0-9]{10,15}$')
+        && request.resource.data.at == request.time
+      );
+    }
+
+    // ===== כוח אדם: הדף שנפתח מהקישור /c/... (שמות, מספרים אישיים ותאריכי הצו) =====
+    match /hrLinks/{key} {
+      allow get: if key.size() >= 20;
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      // בלי חשבון אפשר רק לסמן "קיבלתי", פעם אחת
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'confirmedAt'])
+        && resource.data.status == 'open'
+        && request.resource.data.status == 'confirmed'
+        && request.resource.data.confirmedAt == request.time
+      );
+    }
+
+    // ===== דף אישור זימונים לכוח אדם: /h/... (שמות, מספרים אישיים וימים בטווח) =====
+    // בלי חשבון אפשר רק לסמן "אישרתי" לחייל אחד בכל פעם (acks), ולא לשנות שום דבר אחר
+    match /hrBoards/{key} {
+      allow get: if key.size() >= 20;
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || hrBoardAck() || hrDayAck();
+    }
+    // גרסה 2.6.4: אישור של ימים בודדים. כותבים acks.{id}.d.{יום} = { ok, at } לחייל אחד בכל פעם, ואת lastAck עם אותו מזהה
+    function hrDayAck() {
+      let before = resource.data.get('acks', {});
+      let after = request.resource.data.get('acks', {});
+      let last = request.resource.data.get('lastAck', {});
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acks', 'lastAck'])
+        && after is map && last is map
+        && last.keys().hasOnly(['id', 'at'])
+        && last.id is string && last.id in resource.data.get('ids', [])
+        && last.at == request.time
+        && after.diff(before).affectedKeys().hasOnly([last.id])
+        && after[last.id] is map
+        && after[last.id].diff(before.get(last.id, {})).affectedKeys().hasOnly(['d'])
+        && after[last.id].d is map
+        && after[last.id].d.size() <= 400
+        && after[last.id].d.diff(before.get(last.id, {}).get('d', {})).affectedKeys().size() <= 120;
+    }
+    // הלחיצה כותבת את האישור (acks.{id}) ובאותה פעולה את lastAck עם אותו מזהה, כדי שאפשר לבדוק אותו כאן
+    function hrBoardAck() {
+      let before = resource.data.get('acks', {});
+      let after = request.resource.data.get('acks', {});
+      let last = request.resource.data.get('lastAck', {});
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['acks', 'lastAck'])
+        && after is map && last is map
+        && last.keys().hasOnly(['id', 'rev', 'at'])
+        && last.id is string && last.id in resource.data.get('ids', [])
+        && last.rev is int
+        && last.at == request.time
+        && after.diff(before).affectedKeys().size() == 1
+        && after.diff(before).affectedKeys().hasOnly([last.id])
+        && after[last.id] == { 'rev': last.rev, 'at': last.at };
+    }
+
+    // ===== אישור הגעה של עובד: הדף שנפתח מהקישור /a/... =====
+    match /arrivals/{t} {
+      allow get: if t.size() >= 20;
+      allow list: if isAdmin();
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['arrivalAt'])
+        && resource.data.get('arrivalAt', null) == null
+        && resource.data.get('active', false) == true
+        && request.resource.data.arrivalAt == request.time
+      );
+    }
+
+    // צוותים, תקן ורמות: כל מי שקיבל הרשאה קורא, רק מנהל משנה
+    match /settings/{id} {
+      allow read: if canView();
+      allow write: if isAdmin();
+    }
+
+    // הגדרות ההודעות, ההודעות לשליחה, ובקשות לכוח אדם: רק מנהל
+    match /config/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /outbox/{id} {
+      allow read, write: if isAdmin();
+    }
+    match /hrRequests/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // דוח שבועי לשיתוף: מי שיש לו את הקישור רואה (בלי מספר אישי וטלפון)
+    match /reports/{id} {
+      allow get: if true;
+      allow list: if canView();
+      allow create: if canEdit() && request.resource.data.createdAt == request.time;
+      allow update, delete: if isAdmin();
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
